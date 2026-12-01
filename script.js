@@ -133,7 +133,7 @@ const mesActual = hoy.getMonth();
 const diaActual = hoy.getDate();
 
 // Ponlo en "false" antes de subirlo para que solo pueda abrir los dias que tocan
-const modoPruebas = false;
+const modoPruebas = true;
 
 // 1. Crear animaciones constantes de fondo mientras piensa qué abrir
 function iniciarFondoAnimado() {
