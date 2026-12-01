@@ -249,3 +249,9 @@ function cerrarModal() {
 modal.onclick = (e) => {
   if (e.target === modal) cerrarModal();
 };
+
+// Mensaje de bienvenida automático al abrir la web
+modalTitulo.textContent = "Antes de empezar... 💙";
+modalImg.style.display = "none";
+modalTexto.textContent = "Llevamos casi un mes juntos, tenemos muchas cosas para contar pero todavia no tantas jajaja. He intentado hacerlo lo mejor posible y en poco tiempo ya q no me acordaba de q diciembre estaba ya aqui. Espero q te guste, me lo he currao un poco y es obvio q he usado a Gemini pero es q si no no podia hacerlo jajaja. Muchas gracias por todo, te amo muchisimoo 😍🩵💙";
+modal.classList.add("activo");
