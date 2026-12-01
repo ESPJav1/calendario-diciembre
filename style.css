@@ -1,0 +1,282 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: linear-gradient(160deg, #0b192c 0%, #16304d 50%, #091322 100%);
+  color: #f0f8ff;
+  min-height: 100vh;
+  padding: 20px 14px 40px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Capa de animaciones constantes de fondo */
+#fondo-animado {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particula-fondo {
+  position: absolute;
+  bottom: -50px;
+  opacity: 0.28;
+  animation: flotarFondo linear infinite;
+}
+
+@keyframes flotarFondo {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.3;
+  }
+  85% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(25px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+header, .grid-calendario {
+  position: relative;
+  z-index: 2;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+  animation: bajarSuave 0.7s ease-out;
+}
+
+@keyframes bajarSuave {
+  from { transform: translateY(-15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+header h1 {
+  font-size: 1.65rem;
+  color: #bae6fd;
+  margin-bottom: 6px;
+  text-shadow: 0 0 14px rgba(125, 211, 252, 0.55);
+}
+
+header p {
+  font-size: 0.9rem;
+  color: #a5d8ff;
+}
+
+.grid-calendario {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.dia-btn {
+  aspect-ratio: 1 / 1;
+  background: rgba(186, 230, 253, 0.12);
+  backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(147, 197, 253, 0.45);
+  border-radius: 16px;
+  color: #f0f9ff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.dia-btn:active {
+  transform: scale(0.92);
+}
+
+/* Pulso suave para los dias disponibles sin abrir */
+.dia-btn.disponible {
+  animation: latidoSuave 2.2s infinite ease-in-out;
+  border-color: #7dd3fc;
+}
+
+@keyframes latidoSuave {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(125, 211, 252, 0.25);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 0 18px rgba(125, 211, 252, 0.65);
+  }
+}
+
+.dia-btn.abierto {
+  background: rgba(125, 211, 252, 0.32);
+  border-color: #bae6fd;
+  animation: none;
+}
+
+.dia-btn.bloqueado {
+  opacity: 0.5;
+  background: rgba(8, 18, 32, 0.45);
+  border-color: rgba(186, 230, 253, 0.15);
+  animation: none;
+}
+
+.dia-btn span.sub {
+  font-size: 0.65rem;
+  font-weight: 400;
+  margin-top: 4px;
+  color: #bae6fd;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Ventana emergente (Modal) */
+.modal-fondo {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 12, 24, 0.84);
+  backdrop-filter: blur(5px);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-fondo.activo {
+  display: flex;
+}
+
+.modal-tarjeta {
+  background: #132842;
+  border: 1.5px solid #7dd3fc;
+  border-radius: 20px;
+  max-width: 400px;
+  width: 100%;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(125, 211, 252, 0.3);
+  animation: aparecerRebote 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-tarjeta.sacudir {
+  animation: sacudida 0.35s ease-in-out;
+}
+
+@keyframes aparecerRebote {
+  0% { transform: scale(0.75); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sacudida {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
+}
+
+.modal-dia {
+  display: inline-block;
+  background: #7dd3fc;
+  color: #0b192c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.modal-texto {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #f0f9ff;
+  margin-bottom: 16px;
+}
+
+.modal-imagen {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(186, 230, 253, 0.35);
+  display: none;
+}
+
+.btn-cerrar {
+  background: #7dd3fc;
+  color: #0b192c;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.btn-cerrar:active {
+  background: #38bdf8;
+}
+
+/* Partículas al abrir día (subida + explosión) */
+.particula-flotante {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  z-index: 200;
+  animation: subirFlotando 2.6s ease-out forwards;
+}
+
+@keyframes subirFlotando {
+  0% {
+    transform: translateY(0) scale(0.7) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-95vh) scale(1.35) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+.particula-explosion {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  z-index: 210;
+  animation: explotarCentro 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes explotarCentro {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(var(--rot));
+    opacity: 0;
+  }
+}

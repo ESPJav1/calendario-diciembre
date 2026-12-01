@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuestro Calendario de Adviento</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>24 dias contigo</h1>
+      <p>Un recuerdo o una tonteria nuestra para cada dia hasta Navidad</p>
+    </header>
+
+    <main class="grid-calendario" id="calendario"></main>
+
+    <div class="modal-fondo" id="modal">
+      <div class="modal-tarjeta">
+        <div class="modal-dia" id="modal-titulo">Dia 1</div>
+        <img
+          src=""
+          alt="Recuerdo nuestro"
+          class="modal-imagen"
+          id="modal-img"
+        />
+        <p class="modal-texto" id="modal-texto"></p>
+        <button class="btn-cerrar" onclick="cerrarModal()">Cerrar</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
