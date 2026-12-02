@@ -250,8 +250,9 @@ modal.onclick = (e) => {
   if (e.target === modal) cerrarModal();
 };
 
-// Mensaje de bienvenida automático al abrir la web
+/*
 modalTitulo.textContent = "Antes de empezar... 💙";
 modalImg.style.display = "none";
 modalTexto.textContent = "Llevamos casi un mes juntos, tenemos muchas cosas para contar pero todavia no tantas jajaja. He intentado hacerlo lo mejor posible y en poco tiempo ya q no me acordaba de q diciembre estaba ya aqui. Espero q te guste, me lo he currao un poco y es obvio q he usado a Gemini pero es q si no no podia hacerlo jajaja. Muchas gracias por todo, te amo muchisimoo 😍🩵💙\n\n📱 Pa tenerlo como una app en el iPhone:\n1. Abre el enlace en Safari (dale a la brujula abajo a la derecha si vienes de WhatsApp).\n2. Pulsa el boton de Compartir abajo (cuadrado con flecha pa arriba).\n3. Dale a 'Añadir a pantalla de inicio' y listo 😘";
 modal.classList.add("activo");
+*/
