@@ -43,8 +43,8 @@ const dias = [
   },
   {
     dia: 8,
-    texto: "TICKET OFICIAL: Canjeable por un abrazo de esos largos q duran todo el tiempo q tu quieras, sin soltarnos hasta q se nos pase todo 💙🩵",
-    imagen: "",
+    texto: "FELIZ PRIMER MES JUNTOS MI VIDA 😍💐💙 Parece mentira lo rapido q ha pasado este mes y todo lo q hemos vivido ya. Desde q empezamos juntos haces q cada dia merezca mil veces mas la pena, me sacas una sonrisa hasta en los peores dias y contigo todo se siente super facil y bonito. Gracias por aparecer en mi vida, por cuidarme, por aguantarme y por dejarme quererte tanto. Te mereces todas las flores del mundo y este ramo va por nuestro primer mes de muchisimos mas a tu lado. Te amo muchisimoo 😘🥰🩵❤️",
+    imagen: "ramo.jpeg",
     audio: ""
   },
   {
@@ -127,7 +127,7 @@ const dias = [
   },
   {
     dia: 22,
-    texto: "TICKET OFICIAL: Canjeable por matarte a abrazos y besitos (en la mano o en la mejillaaa jajaja) en cuanto nos veamos 😘💙",
+    texto: "TICKET OFICIAL: Canjeable por un abrazo de esos largos q duran todo el tiempo q tu quieras sin soltarnos hasta q se nos pase todo, y por matarte a besitos (en la mano o en la mejillaaa jajaja) en cuanto nos veamos 😘💙🩵",
     imagen: "",
     audio: ""
   },
@@ -158,7 +158,7 @@ const mesActual = hoy.getMonth();
 const diaActual = hoy.getDate();
 const horaActual = hoy.getHours();
 const minutoActual = hoy.getMinutes();
-const yaEsLaHora = horaActual > 14 || (horaActual === 14 && minutoActual >= 45);
+const yaEsLaHora = horaActual > 8 || (horaActual === 8 && minutoActual >= 5);
 
 const modoPruebas = false;
 
@@ -169,7 +169,7 @@ function iniciarFondoAnimado() {
 
   const simbolosFondo = ["💙", "🩵", "❤️", "✨", "🌸", "❄️", "🎄", "🎁", "💎", "🌷", "⭐"];
   
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < 24; i++) {
     const el = document.createElement("div");
     el.className = "particula-fondo";
     el.textContent = simbolosFondo[Math.floor(Math.random() * simbolosFondo.length)];
@@ -184,9 +184,9 @@ function iniciarFondoAnimado() {
 iniciarFondoAnimado();
 
 function lanzarAnimacion() {
-  const simbolos = ["❤️", "🎄", "🎁", "❄️", "✨", "💙", "🎅", "⭐"];
+  const simbolos = ["💙", "🩵", "❤️", "🌸", "✨", "🌷", "💎", "🌺", "🎄", "🎁", "❄️", "🎅", "⭐"];
   
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 28; i++) {
     const particula = document.createElement("div");
     particula.className = "particula-flotante";
     particula.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
@@ -198,7 +198,7 @@ function lanzarAnimacion() {
     setTimeout(() => particula.remove(), 3000);
   }
 
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < 20; i++) {
     const exp = document.createElement("div");
     exp.className = "particula-explosion";
     exp.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
@@ -243,7 +243,7 @@ dias.forEach(item => {
         modalAudio.pause();
         modalAudio.style.display = "none";
       }
-      modalTexto.textContent = "Tranquila impaciente, todavia no toca abrir este dia jajaja. Vuelve cuando llegue la fecha a partir de las 14:45 😘";
+      modalTexto.textContent = "Tranquila impaciente, todavia no toca abrir este dia jajaja. Vuelve cuando llegue la fecha a partir de las 08:05 y si puedes abrelo conmigo pq me encanta verte reaccionar 😘💙";
       modal.classList.add("activo");
       void modalTarjeta.offsetWidth;
       modalTarjeta.classList.add("sacudir");
@@ -291,11 +291,10 @@ modal.onclick = (e) => {
   if (e.target === modal) cerrarModal();
 };
 
-
 /*
 modalTitulo.textContent = "Antes de empezar... 💙";
 modalImg.style.display = "none";
 if (modalAudio) modalAudio.style.display = "none";
-modalTexto.textContent = "Llevamos casi un mes juntos, tenemos muchas cosas para contar pero todavia no tantas jajaja. He intentado hacerlo lo mejor posible y en poco tiempo ya q no me acordaba de q diciembre estaba ya aqui. Espero q te guste, me lo he currao un poco y es obvio q he usado a Gemini pero es q si no no podia hacerlo jajaja. Muchas gracias por todo, te amo muchisimoo 😍🩵💙\n\n📱 Pa tenerlo como una app en el iPhone:\n1. Abre el enlace en Safari (dale a la brujula abajo a la derecha si vienes de WhatsApp).\n2. Pulsa el boton de Compartir abajo (cuadrado con flecha pa arriba).\n3. Dale a 'Añadir a pantalla de inicio' y listo 😘";
+modalTexto.textContent = "Llevamos casi un mes juntos, tenemos muchas cosas para contar pero todavia no tantas jajaja. He intentado hacerlo lo mejor posible y en poco tiempo ya q no me acordaba de q diciembre estaba ya aqui. Espero q te guste, me lo he currao un poco y es obvio q he usado a Gemini pero es q si no no podia hacerlo jajaja. Cada dia se desbloquea a las 08:05, y si puedes abrelo conmigo pq me encanta verte reaccionar 😍🩵💙\n\n📱 Pa tenerlo como una app en el iPhone:\n1. Abre el enlace en Safari (dale a la brujula abajo a la derecha si vienes de WhatsApp).\n2. Pulsa el boton de Compartir abajo (cuadrado con flecha pa arriba).\n3. Dale a 'Añadir a pantalla de inicio' y listo 😘";
 modal.classList.add("activo");
 */
