@@ -26,7 +26,7 @@ body {
 .particula-fondo {
   position: absolute;
   bottom: -50px;
-  opacity: 0.28;
+  opacity: 0.3;
   animation: flotarFondo linear infinite;
 }
 
@@ -36,10 +36,10 @@ body {
     opacity: 0;
   }
   15% {
-    opacity: 0.3;
+    opacity: 0.32;
   }
   85% {
-    opacity: 0.3;
+    opacity: 0.32;
   }
   100% {
     transform: translateY(-110vh) translateX(25px) rotate(360deg);
@@ -64,10 +64,12 @@ header {
 }
 
 header h1 {
-  font-size: 1.65rem;
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 2.15rem;
+  letter-spacing: 1px;
   color: #bae6fd;
   margin-bottom: 6px;
-  text-shadow: 0 0 14px rgba(125, 211, 252, 0.55);
+  text-shadow: 0 0 14px rgba(125, 211, 252, 0.55), 0 0 22px rgba(244, 63, 94, 0.45);
 }
 
 header p {
@@ -90,7 +92,8 @@ header p {
   border: 1.5px solid rgba(147, 197, 253, 0.45);
   border-radius: 16px;
   color: #f0f9ff;
-  font-size: 1.5rem;
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 1.8rem;
   font-weight: 700;
   display: flex;
   flex-direction: column;
@@ -106,7 +109,7 @@ header p {
   transform: scale(0.92);
 }
 
-/* Pulso suave para los dias disponibles sin abrir */
+/* Pulso suave para los dias disponibles sin abrir (azul con toque rojo) */
 .dia-btn.disponible {
   animation: latidoSuave 2.2s infinite ease-in-out;
   border-color: #7dd3fc;
@@ -115,11 +118,11 @@ header p {
 @keyframes latidoSuave {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 4px 12px rgba(125, 211, 252, 0.25);
+    box-shadow: 0 4px 12px rgba(125, 211, 252, 0.25), inset 0 0 8px rgba(244, 63, 94, 0.2);
   }
   50% {
     transform: scale(1.035);
-    box-shadow: 0 0 18px rgba(125, 211, 252, 0.65);
+    box-shadow: 0 0 18px rgba(125, 211, 252, 0.65), 0 0 12px rgba(244, 63, 94, 0.4);
   }
 }
 
@@ -137,9 +140,10 @@ header p {
 }
 
 .dia-btn span.sub {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-size: 0.65rem;
   font-weight: 400;
-  margin-top: 4px;
+  margin-top: 2px;
   color: #bae6fd;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -170,7 +174,7 @@ header p {
   width: 100%;
   padding: 24px 20px;
   text-align: center;
-  box-shadow: 0 10px 35px rgba(125, 211, 252, 0.3);
+  box-shadow: 0 10px 35px rgba(125, 211, 252, 0.28), 0 0 18px rgba(244, 63, 94, 0.25);
   animation: aparecerRebote 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -194,11 +198,14 @@ header p {
   display: inline-block;
   background: #7dd3fc;
   color: #0b192c;
-  font-size: 0.82rem;
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 1.15rem;
   font-weight: 700;
-  padding: 4px 14px;
+  letter-spacing: 0.5px;
+  padding: 4px 16px;
   border-radius: 20px;
   margin-bottom: 14px;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.45);
 }
 
 .modal-texto {
@@ -221,7 +228,7 @@ header p {
 .btn-cerrar {
   background: #7dd3fc;
   color: #0b192c;
-  border: none;
+  border: 1.5px solid rgba(244, 63, 94, 0.65);
   padding: 11px 24px;
   border-radius: 12px;
   font-size: 0.95rem;
