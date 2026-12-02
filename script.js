@@ -132,6 +132,8 @@ const hoy = new Date();
 const mesActual = hoy.getMonth();
 const diaActual = hoy.getDate();
 const horaActual = hoy.getHours();
+const minutoActual = hoy.getMinutes();
+const yaEsLaHora = horaActual > 14 || (horaActual === 14 && minutoActual >= 45);
 
 const modoPruebas = false;
 
@@ -196,7 +198,7 @@ dias.forEach(item => {
   const btn = document.createElement("button");
   btn.className = "dia-btn";
   
-  const desbloqueado = modoPruebas || (mesActual === 11 && (diaActual > item.dia || (diaActual === item.dia && horaActual >= 15)));
+  const desbloqueado = modoPruebas || (mesActual === 11 && (diaActual > item.dia || (diaActual === item.dia && yaEsLaHora)));
 
   if (!desbloqueado) {
     btn.classList.add("bloqueado");
@@ -212,7 +214,7 @@ dias.forEach(item => {
     if (!desbloqueado) {
       modalTitulo.textContent = `Dia ${item.dia} - Bloqueado`;
       modalImg.style.display = "none";
-      modalTexto.textContent = "Tranquila impaciente, todavia no toca abrir este dia jajaja. Vuelve cuando llegue la fecha a partir de las 15:00 😘";
+      modalTexto.textContent = "Tranquila impaciente, todavia no toca abrir este dia jajaja. Vuelve cuando llegue la fecha a partir de las 14:45 😘";
       modal.classList.add("activo");
       void modalTarjeta.offsetWidth;
       modalTarjeta.classList.add("sacudir");
@@ -246,9 +248,7 @@ modal.onclick = (e) => {
   if (e.target === modal) cerrarModal();
 };
 
-/*
 modalTitulo.textContent = "Antes de empezar... 💙";
 modalImg.style.display = "none";
 modalTexto.textContent = "Llevamos casi un mes juntos, tenemos muchas cosas para contar pero todavia no tantas jajaja. He intentado hacerlo lo mejor posible y en poco tiempo ya q no me acordaba de q diciembre estaba ya aqui. Espero q te guste, me lo he currao un poco y es obvio q he usado a Gemini pero es q si no no podia hacerlo jajaja. Muchas gracias por todo, te amo muchisimoo 😍🩵💙\n\n📱 Pa tenerlo como una app en el iPhone:\n1. Abre el enlace en Safari (dale a la brujula abajo a la derecha si vienes de WhatsApp).\n2. Pulsa el boton de Compartir abajo (cuadrado con flecha pa arriba).\n3. Dale a 'Añadir a pantalla de inicio' y listo 😘";
 modal.classList.add("activo");
-*/
