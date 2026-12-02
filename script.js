@@ -6,7 +6,7 @@ const dias = [
   },
   {
     dia: 2,
-    texto: "Nuestra primera foto juntos en Arriate 😍🩵 Este mes nos tenemos q hacer minimo diez mas pa ir llenando la galeria de recuerdos nuestros 😘💙",
+    texto: "Nuestra primera foto juntos en Arriate 😍🩵 Quien nos iba a decir hace nada q ibamos a acabar asi de bien y q me ibas a tener tan loco jajaja. De verdad q cada dia q pasa me gustas mas, me encanta tu forma de ser, como me miras y lo a gusto q estoy contigo en cualquier sitio. Este mes nos tenemos q hacer mil fotos mas como esta pa ir llenando la galeria de recuerdos nuestros 😘💙🥰",
     imagen: "arriatejuntos1vez.jpeg"
   },
   {
