@@ -160,14 +160,14 @@ const horaActual = hoy.getHours();
 const minutoActual = hoy.getMinutes();
 const yaEsLaHora = horaActual > 14 || (horaActual === 14 && minutoActual >= 45);
 
-const modoPruebas = true;
+const modoPruebas = false;
 
 function iniciarFondoAnimado() {
   const capaFondo = document.createElement("div");
   capaFondo.id = "fondo-animado";
   document.body.prepend(capaFondo);
 
-  const simbolosFondo = ["💙", "🩵", "✨", "🌸", "❄️", "💎", "🌷"];
+  const simbolosFondo = ["💙", "🩵", "❤️", "✨", "🌸", "❄️", "🎄", "🎁", "💎", "🌷", "⭐"];
   
   for (let i = 0; i < 18; i++) {
     const el = document.createElement("div");
@@ -184,7 +184,7 @@ function iniciarFondoAnimado() {
 iniciarFondoAnimado();
 
 function lanzarAnimacion() {
-  const simbolos = ["💙", "🩵", "🌸", "✨", "🌷", "💎", "❤️", "🌺"];
+  const simbolos = ["❤️", "🎄", "🎁", "❄️", "✨", "💙", "🎅", "⭐"];
   
   for (let i = 0; i < 22; i++) {
     const particula = document.createElement("div");
