@@ -1,28 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calendario de Adviento 💙</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="contenedor-principal">
-    <h1>Calendario de Adviento 💙</h1>
-    <p class="subtitulo">Un detallito por cada dia hasta Nochebuena ✨</p>
-    <div id="calendario" class="grid-calendario"></div>
-  </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendario de Adviento 💙</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Calendario de Adviento 💙</h1>
+      <p>Un detallito cada dia hasta Nochebuena ✨</p>
+    </header>
 
-  <div id="modal" class="modal">
-    <div class="modal-tarjeta">
-      <button class="cerrar-btn" onclick="cerrarModal()">✕</button>
-      <h2 id="modal-titulo"></h2>
-      <img id="modal-img" src="" alt="Recuerdo" style="display: none;">
-      <audio id="modal-audio" controls style="display: none; width: 100%; margin: 12px 0; border-radius: 30px;"></audio>
-      <p id="modal-texto"></p>
+    <main id="calendario" class="grid-calendario"></main>
+
+    <div id="modal" class="modal-fondo">
+      <div class="modal-tarjeta">
+        <div id="modal-titulo" class="modal-dia"></div>
+        <img id="modal-img" class="modal-imagen" src="" alt="Recuerdo" />
+        <audio
+          id="modal-audio"
+          controls
+          style="
+            display: none;
+            width: 100%;
+            margin-bottom: 16px;
+            border-radius: 30px;
+          "
+        ></audio>
+        <p id="modal-texto" class="modal-texto"></p>
+        <button class="btn-cerrar" onclick="cerrarModal()">Cerrar 💙</button>
+      </div>
     </div>
-  </div>
 
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
