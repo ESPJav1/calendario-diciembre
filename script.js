@@ -158,7 +158,7 @@ const mesActual = hoy.getMonth();
 const diaActual = hoy.getDate();
 const horaActual = hoy.getHours();
 const minutoActual = hoy.getMinutes();
-const yaEsLaHora = horaActual > 0 || (horaActual === 0 && minutoActual >= 10);
+const yaEsLaHora = horaActual > 8 || (horaActual === 0 && minutoActual >= 05);
 
 const modoPruebas = false;
 
