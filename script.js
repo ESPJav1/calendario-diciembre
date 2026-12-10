@@ -186,7 +186,12 @@ const dias = [
   {
     dia: 24,
     texto:
-      "Feliz Nochebuena mi vida 🎄✨ Gracias por este mes y pico tan bonito a tu lado, por cada risa, cada llamada eterna y por hacerme sentir tan querido desde el primer dia. Ojala sean muchisimas navidades mas contigo, te amo muchisimo 😍🥰😘💙🩵",
+      "FELIZ NOCHEBUENA MI VIDA 🎄✨❤️\n\n" +
+      "Hemos llegao al ultimo dia del calendario y todavia me parece mentira todo lo q hemos vivido en tan poco tiempo. Quien me iba a decir a mi cuando me puse en modo detective con la foto del atardecer pa averiguar donde vivias, q ibas a acabar siendo mi persona favorita del mundo entero jajaja 😍💙\n\n" +
+      "Me acuerdo de cada detalle nuestro: de los paseos por el pueblo y sentarnos en el banquito con el gato, de firmar el contrato de GTA VI, de las llamadas de 6 o 7 horas seguidas donde se nos pasa el tiempo volando entre risas y chismes, de ir en el bus de la manita por la mañana aunque tengamos los dedos congelados, del finde en Ronda viendo todo el alumbrado y cenando en Da Vinci, y de celebrar nuestro primer mes con tu ramo de flores 💐🩵\n\n" +
+      "Gracias por aparecer en mi vida, por hacerme sentir tan a gusto desde el primer dia, por cuidarme, por aguantar mis tonterias y por dejarme quererte asi de bonito. Este calendario se acaba hoy en el dia 24, pero lo nuestro acaba de empezar y tengo muchisimas ganas de seguir sumando meses, viajes, fiestas y mil recuerdos mas a tu lado.\n\n" +
+      "Te amo muchisimo mi quesito del mercadona, feliz Nochebuena y feliz Navidad a ti y a toda tu familia 😘🥰💙🩵❤️\n\n" +
+      "PD: Aqui tienes a este ciervo bailando pa celebrar q te has pasao el calendario entero jajaja 🦌🕺😂",
     imagen: "",
     audio: "",
     video: "",
@@ -200,6 +205,7 @@ const modalTitulo = document.getElementById("modal-titulo");
 const modalTexto = document.getElementById("modal-texto");
 const modalImg = document.getElementById("modal-img");
 const modalAudio = document.getElementById("modal-audio");
+const tituloWeb = document.querySelector("h1");
 
 // Crear el reproductor de vídeo automáticamente
 let modalVideo = document.getElementById("modal-video");
@@ -216,6 +222,97 @@ if (!modalVideo && modalImg) {
   modalVideo.style.border = "1px solid rgba(251, 113, 133, 0.35)";
   modalVideo.style.background = "#000";
   modalImg.insertAdjacentElement("afterend", modalVideo);
+}
+
+// Estilos e instancia del ciervo/reno bailarín para el día 24
+const estiloCiervo = document.createElement("style");
+estiloCiervo.textContent = `
+  @keyframes baileCiervoCuerpo {
+    0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+    25% { transform: translateY(-10px) rotate(0deg) scale(1.04); }
+    50% { transform: translateY(0) rotate(6deg) scale(1); }
+    75% { transform: translateY(-10px) rotate(0deg) scale(1.04); }
+  }
+  @keyframes baileCiervoBrazoIzq {
+    0%, 100% { transform: rotate(-25deg); }
+    50% { transform: rotate(35deg); }
+  }
+  @keyframes baileCiervoBrazoDer {
+    0%, 100% { transform: rotate(35deg); }
+    50% { transform: rotate(-25deg); }
+  }
+  @keyframes brilloNariz {
+    0%, 100% { filter: drop-shadow(0 0 4px #ff1e56); }
+    50% { filter: drop-shadow(0 0 14px #ff4d6d); }
+  }
+  #ciervo-bailarin {
+    display: none;
+    margin: 6px auto 14px;
+    text-align: center;
+  }
+  #ciervo-bailarin svg {
+    width: 145px;
+    height: 145px;
+    animation: baileCiervoCuerpo 0.75s infinite ease-in-out;
+    overflow: visible;
+  }
+  #ciervo-bailarin .brazo-izq {
+    transform-origin: 42px 88px;
+    animation: baileCiervoBrazoIzq 0.55s infinite ease-in-out;
+  }
+  #ciervo-bailarin .brazo-der {
+    transform-origin: 78px 88px;
+    animation: baileCiervoBrazoDer 0.55s infinite ease-in-out;
+  }
+  #ciervo-bailarin .nariz-roja {
+    animation: brilloNariz 0.8s infinite ease-in-out;
+  }
+`;
+document.head.appendChild(estiloCiervo);
+
+const contenedorCiervo = document.createElement("div");
+contenedorCiervo.id = "ciervo-bailarin";
+contenedorCiervo.innerHTML = `
+  <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+    <!-- Cuernos -->
+    <path d="M44 36 C36 22, 26 20, 22 10 M33 24 L24 26 M38 29 L42 18" stroke="#d4a373" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M76 36 C84 22, 94 20, 98 10 M87 24 L96 26 M82 29 L78 18" stroke="#d4a373" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- Orejas -->
+    <ellipse cx="34" cy="42" rx="8" ry="4.5" transform="rotate(-25 34 42)" fill="#a97142"/>
+    <ellipse cx="86" cy="42" rx="8" ry="4.5" transform="rotate(25 86 42)" fill="#a97142"/>
+    <!-- Piernas bailando -->
+    <rect x="44" y="102" width="10" height="20" rx="5" fill="#8d5b34"/>
+    <rect x="66" y="102" width="10" height="20" rx="5" fill="#8d5b34"/>
+    <ellipse cx="49" cy="123" rx="7" ry="3.5" fill="#2b2d42"/>
+    <ellipse cx="71" cy="123" rx="7" ry="3.5" fill="#2b2d42"/>
+    <!-- Cuerpo -->
+    <rect x="40" y="72" width="40" height="36" rx="18" fill="#a97142"/>
+    <ellipse cx="60" cy="92" rx="12" ry="13" fill="#e6ccb2"/>
+    <!-- Brazos -->
+    <g class="brazo-izq">
+      <rect x="18" y="83" width="26" height="9" rx="4.5" fill="#8d5b34"/>
+    </g>
+    <g class="brazo-der">
+      <rect x="76" y="83" width="26" height="9" rx="4.5" fill="#8d5b34"/>
+    </g>
+    <!-- Bufanda navideña azul/roja -->
+    <rect x="39" y="68" width="42" height="9" rx="4.5" fill="#38bdf8"/>
+    <rect x="65" y="72" width="9" height="18" rx="4" fill="#38bdf8"/>
+    <!-- Cabeza -->
+    <circle cx="60" cy="52" r="22" fill="#b07d4f"/>
+    <ellipse cx="60" cy="58" rx="13" ry="10" fill="#e6ccb2"/>
+    <!-- Ojos felices -->
+    <path d="M48 46 Q52 41 56 46" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+    <path d="M64 46 Q68 41 72 46" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+    <!-- Sonrisa -->
+    <path d="M53 61 Q60 68 67 61" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <!-- Nariz roja brillante -->
+    <circle class="nariz-roja" cx="60" cy="54" r="5.5" fill="#f43f5e"/>
+    <circle cx="58.2" cy="52.2" r="1.6" fill="#ffffff"/>
+  </svg>
+`;
+if (modalTitulo) {
+  modalTitulo.insertAdjacentElement("afterend", contenedorCiervo);
 }
 
 const hoy = new Date();
@@ -239,10 +336,82 @@ function limpiarEasterEggs() {
     regaloFlotante.remove();
     regaloFlotante = null;
   }
+  if (contenedorCiervo) {
+    contenedorCiervo.style.display = "none";
+  }
   modalTitulo.onclick = null;
   modalTitulo.style.userSelect = "auto";
   modalTitulo.style.webkitUserSelect = "auto";
   modalTitulo.style.cursor = "default";
+}
+
+function abrirModalSecreto(titulo, texto) {
+  limpiarEasterEggs();
+  modalTarjeta.classList.remove("sacudir");
+  modalTitulo.textContent = titulo;
+  modalTexto.textContent = texto;
+  modalImg.style.display = "none";
+  if (modalAudio) {
+    modalAudio.pause();
+    modalAudio.style.display = "none";
+  }
+  if (modalVideo) {
+    modalVideo.pause();
+    modalVideo.style.display = "none";
+  }
+  modal.classList.add("activo");
+  lanzarAnimacion();
+}
+
+// Easter egg en el título principal de la web (5 toques)
+if (tituloWeb) {
+  let toquesTituloWeb = 0;
+  tituloWeb.style.userSelect = "none";
+  tituloWeb.style.webkitUserSelect = "none";
+  tituloWeb.style.touchAction = "manipulation";
+  tituloWeb.style.cursor = "pointer";
+  tituloWeb.style.position = "relative";
+  tituloWeb.style.zIndex = "20";
+
+  tituloWeb.addEventListener("click", () => {
+    toquesTituloWeb++;
+    if (toquesTituloWeb === 5) {
+      toquesTituloWeb = 0;
+      abrirModalSecreto(
+        "Secreto del titulo desbloqueado 💙✨",
+        "Me encanta q te fijes en cada detalle y q hayas dedicado tu tiempo a investigar toda la pagina 😍🩵 Me he currao este calendario desde cero pensando solo en sacarte una sonrisa cada dia, pq te mereces lo mas bonito del mundo. Y como premio por haberlo encontrado y haber usado tu tiempo aqui, te has ganado pedir lo q tu quieras y q yo lo tenga q hacer si o si, sin excusas 😘💙",
+      );
+    }
+  });
+}
+
+// Función para lanzar un único 🤷‍♂️ cada cierto tiempo (no en bucle continuo)
+function lanzarEmojiSecretoSutil() {
+  const secreto = document.createElement("div");
+  secreto.className = "particula-fondo";
+  secreto.textContent = "🤷‍♂️";
+  secreto.style.position = "fixed";
+  secreto.style.zIndex = "40";
+  secreto.style.fontSize = "1.35rem";
+  secreto.style.opacity = "0.55";
+  secreto.style.pointerEvents = "auto";
+  secreto.style.touchAction = "manipulation";
+  secreto.style.cursor = "pointer";
+  secreto.style.padding = "10px";
+  secreto.style.left = Math.random() * 84 + 6 + "vw";
+  secreto.style.animation = "caerFondo 9s linear forwards";
+
+  secreto.addEventListener("click", (e) => {
+    e.stopPropagation();
+    secreto.remove();
+    abrirModalSecreto(
+      "🤷‍♂️ Secreto atrapado",
+      "Que locura q hayas estado tan atenta como pa cazarlo cayendo jajaja 😍💙 De verdad q me encanta lo especial q haces cada momento y lo facil q es quererte tantisimo. Por haberlo encontrado y haber usado tu tiempo en pillar este secreto, te has ganado pedir algo y q yo lo tenga q hacer si o si cuando nos veamos 😘🩵✨",
+    );
+  });
+
+  document.body.appendChild(secreto);
+  setTimeout(() => secreto.remove(), 9200);
 }
 
 function iniciarFondoAnimado() {
@@ -264,58 +433,71 @@ function iniciarFondoAnimado() {
     "⭐",
   ];
 
-  for (let i = 0; i < 24; i++) {
+  // 20 partículas decorativas en el fondo
+  for (let i = 0; i < 20; i++) {
     const el = document.createElement("div");
     el.className = "particula-fondo";
     el.textContent =
       simbolosFondo[Math.floor(Math.random() * simbolosFondo.length)];
-    el.style.left = Math.random() * 96 + "vw";
-    el.style.fontSize = Math.random() * 0.9 + 0.9 + "rem";
-    el.style.animationDuration = Math.random() * 8 + 9 + "s";
+    el.style.left = Math.random() * 94 + "vw";
+    el.style.fontSize = Math.random() * 0.8 + 0.85 + "rem";
+    el.style.animationDuration = Math.random() * 8 + 10 + "s";
     el.style.animationDelay = "-" + Math.random() * 12 + "s";
     capaFondo.appendChild(el);
   }
+
+  // Espera 10 segundos antes del primer 🤷‍♂️ y luego saca uno cada 22 segundos
+  setTimeout(() => {
+    lanzarEmojiSecretoSutil();
+    setInterval(lanzarEmojiSecretoSutil, 22000);
+  }, 10000);
 }
 
 iniciarFondoAnimado();
 
-function lanzarAnimacion() {
-  const simbolos = [
-    "💙",
-    "🩵",
-    "❤️",
-    "🌸",
-    "✨",
-    "🌷",
-    "💎",
-    "🌺",
-    "🎄",
-    "🎁",
-    "❄️",
-    "🎅",
-    "⭐",
-  ];
+function lanzarAnimacion(esEpico = false) {
+  const simbolos = esEpico
+    ? ["🦌", "🎄", "🎅", "✨", "💙", "🩵", "❤️", "🎁", "❄️", "⭐", "🎉", "🥂"]
+    : [
+        "💙",
+        "🩵",
+        "❤️",
+        "🌸",
+        "✨",
+        "🌷",
+        "💎",
+        "🌺",
+        "🎄",
+        "🎁",
+        "❄️",
+        "🎅",
+        "⭐",
+      ];
 
-  for (let i = 0; i < 28; i++) {
+  const cantidadSubida = esEpico ? 65 : 28;
+  const cantidadExplosion = esEpico ? 50 : 20;
+
+  for (let i = 0; i < cantidadSubida; i++) {
     const particula = document.createElement("div");
     particula.className = "particula-flotante";
     particula.textContent =
       simbolos[Math.floor(Math.random() * simbolos.length)];
-    particula.style.left = Math.random() * 92 + "vw";
-    particula.style.animationDelay = Math.random() * 0.35 + "s";
-    particula.style.fontSize = Math.random() * 1 + 1.3 + "rem";
+    particula.style.left = Math.random() * 94 + "vw";
+    particula.style.animationDelay =
+      Math.random() * (esEpico ? 1.2 : 0.35) + "s";
+    particula.style.fontSize = Math.random() * 1.1 + 1.3 + "rem";
     document.body.appendChild(particula);
 
-    setTimeout(() => particula.remove(), 3000);
+    setTimeout(() => particula.remove(), 3600);
   }
 
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < cantidadExplosion; i++) {
     const exp = document.createElement("div");
     exp.className = "particula-explosion";
     exp.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
 
     const angulo = Math.random() * Math.PI * 2;
-    const distancia = Math.random() * 160 + 70;
+    const distancia = Math.random() * (esEpico ? 220 : 160) + 70;
     const dx = Math.cos(angulo) * distancia + "px";
     const dy = Math.sin(angulo) * distancia + "px";
     const rot = Math.random() * 360 - 180 + "deg";
@@ -323,10 +505,10 @@ function lanzarAnimacion() {
     exp.style.setProperty("--dx", dx);
     exp.style.setProperty("--dy", dy);
     exp.style.setProperty("--rot", rot);
-    exp.style.fontSize = Math.random() * 0.8 + 1.2 + "rem";
+    exp.style.fontSize = Math.random() * 0.9 + 1.2 + "rem";
     document.body.appendChild(exp);
 
-    setTimeout(() => exp.remove(), 1500);
+    setTimeout(() => exp.remove(), 1700);
   }
 }
 
@@ -372,7 +554,10 @@ dias.forEach((item) => {
 
     btn.classList.remove("disponible");
     btn.classList.add("abierto");
-    modalTitulo.textContent = `Dia ${item.dia} de Diciembre`;
+    modalTitulo.textContent =
+      item.dia === 24
+        ? "🎄 Dia 24 - Gran Final 🦌"
+        : `Dia ${item.dia} de Diciembre`;
     modalTexto.textContent = item.texto;
 
     // Easter egg día 16: Regalo escondido moviéndose por la pantalla
@@ -429,6 +614,7 @@ dias.forEach((item) => {
       let activado = false;
       modalTitulo.style.userSelect = "none";
       modalTitulo.style.webkitUserSelect = "none";
+      modalTitulo.style.touchAction = "manipulation";
       modalTitulo.style.cursor = "pointer";
 
       modalTitulo.onclick = () => {
@@ -443,6 +629,18 @@ dias.forEach((item) => {
           lanzarAnimacion();
         }
       };
+    }
+
+    // Gran final épico en el día 24 con ciervo bailando y triple oleada de efectos
+    if (item.dia === 24) {
+      if (contenedorCiervo) {
+        contenedorCiervo.style.display = "block";
+      }
+      modal.classList.add("activo");
+      lanzarAnimacion(true);
+      setTimeout(() => lanzarAnimacion(true), 600);
+      setTimeout(() => lanzarAnimacion(true), 1200);
+      return;
     }
 
     if (item.imagen && item.imagen !== "") {
