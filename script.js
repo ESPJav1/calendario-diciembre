@@ -73,8 +73,8 @@ const dias = [
   },
   {
     dia: 13,
-    texto: "No se q tienes pero estar contigo me da una paz q no me da nadie en el mundo. Contigo todo es super facil y me siento super a gusto 🥰🩵",
-    imagen: "",
+    texto: "Hoy toca acordarnos del famoso contrato de GTA VI jajaja 📜🎮 Cuando empezamos a salir te hice firmarlo y la verdad es q has cumplido como una campeona (y yo he incumplido alguna norma pero para bueno eh 😘). Acuerdate de q una de las condiciones era q haria lo q tu quisieras y todavia no me lo has pedido, asi q ve pensandolo q sigue en pie 💙🩵",
+    imagen: "contratogtavi.jpeg",
     audio: ""
   },
   {
@@ -85,7 +85,7 @@ const dias = [
   },
   {
     dia: 15,
-    texto: "Gracias por ser tan tu, por cuidarme tanto, por preocuparte por mi y por hacer q cada rato a tu lado merezca tantisimo la pena 💙😘",
+    texto: "No se q tienes pero estar contigo me da una paz q no me da nadie en el mundo, contigo todo es super facil y me siento super a gusto 🥰🩵 Gracias por ser tan tu, por cuidarme tanto, por preocuparte por mi y por hacer q cada rato a tu lado merezca tantisimo la pena 💙😘",
     imagen: "",
     audio: ""
   },
