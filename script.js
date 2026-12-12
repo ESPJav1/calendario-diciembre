@@ -90,7 +90,7 @@ const dias = [
   {
     dia: 12,
     texto:
-      "Fotaza de la pizza q nos cenamos en Da Vinci 😍🩵 De las mejores noches q he echao contigo sin duda. TICKET OFICIAL: Canjeable por volver a repetir alli (o donde quieras) y pasar otra tarde asi de buena juntos 😘💙",
+      "Vaya pedazo de pizza q nos cenamos en Da Vinci. De las mejores noches q he echado contigo mi vida♥️. Ojala se vuelva a repetir una noche asi de perfecta como fue esa noche, gracias por todo y gracias por ese pedazo de finde juntos te amo muchoo 😘💙",
     imagen: "pizza.jpeg",
     audio: "",
     video: "",
